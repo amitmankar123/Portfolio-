@@ -1,5 +1,6 @@
 import { AnimatePresence, LayoutGroup, motion, useScroll } from 'framer-motion'
 import { useMemo, useRef, useState } from 'react'
+import { headings } from '../data/config'
 import { projectFilters, projects, type ProjectFilter } from '../data/projects'
 import SectionHeading from '../components/SectionHeading'
 import ProjectCard from '../components/ProjectCard'
@@ -17,7 +18,7 @@ export default function Work() {
 
   return (
     <section id="work" aria-labelledby="work-title" className="section-y container-x relative">
-      <SectionHeading id="work-title" index="02" label="Work" title="Selected Work" aside={`${count(visible.length)} projects`} />
+      <SectionHeading id="work-title" index="02" label="Work" title={headings.work} aside={`${count(visible.length)} projects`} />
 
       {/* Filter tabs */}
       <LayoutGroup id="work-filters">

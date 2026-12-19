@@ -1,7 +1,7 @@
 import { AnimatePresence, motion, useMotionValue, useSpring } from 'framer-motion'
 import { Plus } from 'lucide-react'
 import { useState, type PointerEvent } from 'react'
-import { services } from '../data/config'
+import { headings, services } from '../data/config'
 import { useRichEffects } from '../hooks/useMediaQuery'
 import SectionHeading from '../components/SectionHeading'
 
@@ -22,7 +22,7 @@ export default function Services() {
 
   return (
     <section id="services" aria-labelledby="services-title" className="section-y container-x relative" onPointerMove={rich ? onMove : undefined}>
-      <SectionHeading id="services-title" index="04" label="Services" title="What I can do for you." />
+      <SectionHeading id="services-title" index="04" label="Services" title={headings.services} />
 
       <ul className="border-t border-line" onPointerLeave={() => setHovered(null)}>
         {services.map((s, i) => {

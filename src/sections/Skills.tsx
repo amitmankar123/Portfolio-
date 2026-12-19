@@ -1,4 +1,4 @@
-import { skillGroups } from '../data/config'
+import { headings, skillGroups } from '../data/config'
 import SectionHeading from '../components/SectionHeading'
 import Marquee from '../components/Marquee'
 import SkillChip from '../components/SkillChip'
@@ -11,7 +11,7 @@ export default function Skills() {
   return (
     <section id="skills" aria-labelledby="skills-title" className="section-y relative overflow-hidden">
       <div className="container-x">
-        <SectionHeading id="skills-title" index="03" label="Skills" title="The stack I reach for." />
+        <SectionHeading id="skills-title" index="03" label="Skills" title={headings.skills} />
       </div>
 
       {/* Dual-direction marquee */}

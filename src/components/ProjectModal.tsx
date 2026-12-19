@@ -2,6 +2,7 @@ import { motion } from 'framer-motion'
 import { ArrowLeft, ArrowRight, ArrowUpRight, X } from 'lucide-react'
 import { useEffect, useRef } from 'react'
 import { Link, useNavigate } from 'react-router'
+import { site } from '../data/config'
 import { projects, type Project } from '../data/projects'
 import { useLenis } from '../hooks/useLenis'
 import BrandIcon from './BrandIcon'
@@ -33,13 +34,13 @@ export default function ProjectModal({ project }: { project: Project }) {
       if (e.key === 'Escape') close()
     }
     window.addEventListener('keydown', onKey)
-    document.title = `${project.title} — Amit Mankar`
+    document.title = `${project.title} — ${site.name}`
     return () => {
       lenis?.start()
       document.body.style.overflow = ''
       window.removeEventListener('keydown', onKey)
       prevFocus?.focus({ preventScroll: true })
-      document.title = 'Amit Mankar — Full Stack Developer Portfolio'
+      document.title = `${site.name} — ${site.role} Portfolio`
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [lenis, project.slug])
@@ -157,38 +158,42 @@ export default function ProjectModal({ project }: { project: Project }) {
           </div>
 
           {/* Process — a real sequence, so it's numbered */}
-          <section className="mt-28" aria-labelledby="process-title">
-            <h3 id="process-title" className="label-mono mb-8 border-b border-line pb-4">
-              Process
-            </h3>
-            <ol className="grid gap-px overflow-hidden rounded-[1.5rem] border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
-              {project.process.map((s, i) => (
-                <li key={s.title} className="bg-bg p-7">
-                  <Reveal root={scroller} delay={i * 0.08}>
-                    <span className="text-gradient font-display text-4xl font-semibold">0{i + 1}</span>
-                    <h4 className="mt-6 font-display text-xl font-semibold">{s.title}</h4>
-                    <p className="mt-2 leading-relaxed text-muted">{s.text}</p>
-                  </Reveal>
-                </li>
-              ))}
-            </ol>
-          </section>
+          {project.process.length > 0 && (
+            <section className="mt-28" aria-labelledby="process-title">
+              <h3 id="process-title" className="label-mono mb-8 border-b border-line pb-4">
+                Process
+              </h3>
+              <ol className="grid gap-px overflow-hidden rounded-[1.5rem] border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+                {project.process.map((s, i) => (
+                  <li key={s.title} className="bg-bg p-7">
+                    <Reveal root={scroller} delay={i * 0.08}>
+                      <span className="text-gradient font-display text-4xl font-semibold">0{i + 1}</span>
+                      <h4 className="mt-6 font-display text-xl font-semibold">{s.title}</h4>
+                      <p className="mt-2 leading-relaxed text-muted">{s.text}</p>
+                    </Reveal>
+                  </li>
+                ))}
+              </ol>
+            </section>
+          )}
 
           {/* Results */}
-          <section className="mt-28" aria-labelledby="results-title">
-            <h3 id="results-title" className="label-mono mb-8 border-b border-line pb-4">
-              Results
-            </h3>
-            <dl className="grid gap-10 sm:grid-cols-3">
-              {project.results.map((r, i) => (
-                <Reveal key={r.label} root={scroller} delay={i * 0.08}>
-                  <dt className="sr-only">{r.label}</dt>
-                  <dd className="font-display text-[clamp(3rem,6vw,5.5rem)] font-semibold leading-none tracking-[-0.04em]">{r.value}</dd>
-                  <dd className="mt-3 text-muted">{r.label}</dd>
-                </Reveal>
-              ))}
-            </dl>
-          </section>
+          {project.results.length > 0 && (
+            <section className="mt-28" aria-labelledby="results-title">
+              <h3 id="results-title" className="label-mono mb-8 border-b border-line pb-4">
+                Results
+              </h3>
+              <dl className="grid gap-10 sm:grid-cols-3">
+                {project.results.map((r, i) => (
+                  <Reveal key={r.label} root={scroller} delay={i * 0.08}>
+                    <dt className="sr-only">{r.label}</dt>
+                    <dd className="font-display text-[clamp(3rem,6vw,5.5rem)] font-semibold leading-none tracking-[-0.04em]">{r.value}</dd>
+                    <dd className="mt-3 text-muted">{r.label}</dd>
+                  </Reveal>
+                ))}
+              </dl>
+            </section>
+          )}
 
           {/* Gallery — clip-path reveals */}
           <section className="mt-28 grid gap-5 md:grid-cols-2" aria-label="Gallery">
@@ -207,21 +212,23 @@ export default function ProjectModal({ project }: { project: Project }) {
           </section>
 
           {/* Next project */}
-          <Link
-            to={`/work/${next.slug}`}
-            className="group mt-32 flex items-end justify-between gap-6 border-t border-line pt-10"
-            data-cursor-label="Next"
-          >
-            <span>
-              <span className="label-mono">Next project</span>
-              <span className="mt-3 block font-display text-[clamp(3rem,9vw,8rem)] font-semibold leading-[0.9] tracking-[-0.045em] transition-colors group-hover:text-a1">
-                {next.title}
+          {next.slug !== project.slug && (
+            <Link
+              to={`/work/${next.slug}`}
+              className="group mt-32 flex items-end justify-between gap-6 border-t border-line pt-10"
+              data-cursor-label="Next"
+            >
+              <span>
+                <span className="label-mono">Next project</span>
+                <span className="mt-3 block font-display text-[clamp(3rem,9vw,8rem)] font-semibold leading-[0.9] tracking-[-0.045em] transition-colors group-hover:text-a1">
+                  {next.title}
+                </span>
               </span>
-            </span>
-            <span className="mb-3 grid h-16 w-16 shrink-0 place-items-center rounded-full border border-line-strong transition-all duration-500 group-hover:-rotate-45 group-hover:bg-fg group-hover:text-bg md:h-24 md:w-24">
-              <ArrowRight size={26} />
-            </span>
-          </Link>
+              <span className="mb-3 grid h-16 w-16 shrink-0 place-items-center rounded-full border border-line-strong transition-all duration-500 group-hover:-rotate-45 group-hover:bg-fg group-hover:text-bg md:h-24 md:w-24">
+                <ArrowRight size={26} />
+              </span>
+            </Link>
+          )}
         </article>
       </div>
     </motion.div>

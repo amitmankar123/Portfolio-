@@ -13,6 +13,7 @@ const initials = (name: string) =>
 const avatarBg = ['var(--a1), var(--a2)', 'var(--a2), var(--a3)', 'var(--a3), var(--a1)']
 
 export default function Testimonials() {
+  if (!testimonials.length) return null
   return (
     <section aria-labelledby="testimonials-title" className="relative overflow-hidden pb-[clamp(5rem,12vw,10rem)]">
       <h2 id="testimonials-title" className="sr-only">

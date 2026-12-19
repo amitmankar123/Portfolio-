@@ -76,7 +76,7 @@ export default function Hero() {
   const fade = useTransform(scrollYProgress, [0, 0.7], [1, 0])
 
   const month =
-    site.availability?.month ?? new Intl.DateTimeFormat('en-US', { month: 'long', year: 'numeric' }).format(new Date())
+    site.availability.month || new Intl.DateTimeFormat('en-US', { month: 'long', year: 'numeric' }).format(new Date())
 
   return (
     <section id="home" ref={ref} aria-labelledby="hero-title" className="relative flex min-h-[100svh] flex-col overflow-hidden">
@@ -104,7 +104,7 @@ export default function Hero() {
       </motion.div>
 
       <motion.div style={{ y: yText, opacity: fade }} className="container-x relative flex flex-1 flex-col justify-end pb-10 pt-32 md:pb-14">
-        {site.availability && (
+        {site.availability.show && (
           <motion.p
             initial={{ opacity: 0, y: 12 }}
             animate={ready ? { opacity: 1, y: 0 } : undefined}
@@ -148,14 +148,16 @@ export default function Hero() {
             >
               View My Work <ArrowDownRight size={18} />
             </MagneticButton>
-            <MagneticButton
-              href={site.resumeUrl}
-              download
-              data-cursor-label="Get PDF"
-              className="h-14 rounded-full border border-line-strong px-7 font-semibold transition-colors hover:bg-fg hover:text-bg"
-            >
-              Download Resume <Download size={17} />
-            </MagneticButton>
+            {site.resumeUrl && (
+              <MagneticButton
+                href={site.resumeUrl}
+                download
+                data-cursor-label="Get PDF"
+                className="h-14 rounded-full border border-line-strong px-7 font-semibold transition-colors hover:bg-fg hover:text-bg"
+              >
+                Download Resume <Download size={17} />
+              </MagneticButton>
+            )}
           </motion.div>
         </div>
       </motion.div>

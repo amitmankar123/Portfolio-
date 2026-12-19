@@ -8,37 +8,32 @@ An interactive personal portfolio for **Amit Mankar, Full Stack Developer**. Its
 
 ## Quick start
 
-```bash
-npm install
-npm run dev        # http://localhost:5173
-npm run build      # type-check + production build → dist/
-npm run preview    # serve the production build locally
-npm run assets     # regenerate the placeholder images in /public
-```
+You need Node 20+ and MongoDB (a local install, or a free MongoDB Atlas cluster).
 
-Requires Node 20+.
+1. `npm install`
+2. Copy `server/.env.example` to `server/.env` and fill it in.
+3. `npm run dev`, then open the address it prints (usually http://localhost:5173).
+
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Site and backend together, with live reload |
+| `npm run build` | Type-check and build the site into `dist/` |
+| `npm start` | Production: one server for the built site, the admin panel and the API (port 4000, or `PORT`) |
+| `npm run assets` | Regenerate the placeholder images in `/public` |
 
 ---
 
 ## Edit your content
 
-Almost everything lives in **two files**:
+Open `/admin` and log in. The first password is `ADMIN_PASSWORD` from `server/.env`; change it under **Password**. From then on the database holds it (hashed) and the value in `.env` is ignored.
 
-| File | What's in it |
-| --- | --- |
-| `src/data/config.ts` | Name, role, tagline, email, location/time zone, socials, bio, stats, "currently" card, skills, services, experience, testimonials |
-| `src/data/projects.ts` | Projects: title, year, role, category, stack, links, cover, optional hover video, and the case-study content (problem, solution, process, results, gallery) |
+Projects, photo, resume, numbers, text, skills, services, experience, testimonials and headings are all edited there. Refresh the site to see a change.
 
-Anything marked `PLACEHOLDER` is sample content to replace.
-
-### Images
-- **Project covers and galleries:** `public/projects/` (WebP; AVIF also works). Keep the names used in `projects.ts`, or update the paths.
-- **Portrait:** `public/portrait.webp` (4:5 works best).
-- **Resume:** add `public/resume.pdf` (used by the "Download Resume" button).
-- **Hover videos:** add `video: '/projects/orbit.mp4'` to a project. Keep it short, muted and under about 3 MB.
-- **Social image:** `public/og-image.png` (1200×630).
-
-The current images are generated placeholders (`scripts/generate-assets.mjs`).
+- The first start with an empty database copies in the sample content from `src/data/defaults.ts`. Later edits to that file don't change the database; it is then only the fallback shown when the API can't be reached.
+- Uploads (8 MB at most) are stored in MongoDB. Images are resized and converted to WebP.
+- **Forgot the password?** Delete the document in the `admin` collection, set `ADMIN_PASSWORD` in `server/.env` and restart the backend.
+- **Moving to another database:** change `MONGODB_URI`. Content isn't copied automatically; use `mongodump` and `mongorestore` to bring it along.
+- New skill logos are added in `src/data/icons.ts`. The social preview image is `public/og-image.png`.
 
 ### Contact form
 The form uses [Formspree](https://formspree.io):
@@ -64,7 +59,8 @@ src/
   sections/        Hero, About, Work, Skills, Services, Experience, Testimonials, Contact, Footer
   hooks/           useTheme, useLenis, useAppReady, useMediaQuery, useLocalTime
   lib/             fluid.ts (WebGL2 fluid sim), gsap.ts (plugin setup), device.ts (capability checks)
-  data/            config.ts, projects.ts
+  data/            defaults.ts (starting content), store.ts (loads from the API), config.ts, projects.ts, types.ts
+  admin/           the /admin panel
   styles/          globals.css (theme tokens, utilities, cursor styles)
 ```
 
@@ -85,16 +81,10 @@ src/
 
 ## Deploy
 
-### Vercel
-1. Push the repo to GitHub.
-2. In Vercel, choose **New Project** and import the repo. It detects Vite (build `npm run build`, output `dist`).
-3. Add `VITE_FORMSPREE_ID` under **Environment Variables** if you use Formspree.
+The site needs the backend, so use a host that runs Node (Render, Railway, a VPS):
 
-`vercel.json` already rewrites routes like `/work/orbit` to the app.
+1. Build command `npm install --include=dev && npm run build`, start command `npm start`.
+2. Set `MONGODB_URI`, `MONGODB_DB`, `ADMIN_PASSWORD` and `SESSION_SECRET` as environment variables, plus `VITE_FORMSPREE_ID` if you use Formspree.
+3. Serve it over HTTPS. The admin login doesn't work over plain HTTP in production.
 
-### Netlify
-1. **Add new site**, then **Import from Git**.
-2. Build command `npm run build`, publish directory `dist`.
-3. Add `VITE_FORMSPREE_ID` in **Site settings → Environment variables**.
-
-`public/_redirects` handles routes like `/work/:slug`.
+`vercel.json` and `public/_redirects` only cover static hosting. There the site shows the built-in content and `/admin` doesn't work.

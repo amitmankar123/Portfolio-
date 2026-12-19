@@ -1,5 +1,5 @@
-import { siDribbble, siGithub, siInstagram, siX } from 'simple-icons'
-import type { SimpleIcon } from '../data/config'
+import { siDribbble, siFacebook, siGithub, siInstagram, siWhatsapp, siX, siYoutube } from 'simple-icons'
+import type { SimpleIcon } from '../data/types'
 
 // LinkedIn's logo isn't distributed by simple-icons, so its path is inlined here.
 const linkedin: SimpleIcon = {
@@ -14,10 +14,13 @@ const brands: Record<string, SimpleIcon> = {
   x: siX,
   dribbble: siDribbble,
   instagram: siInstagram,
+  facebook: siFacebook,
+  youtube: siYoutube,
+  whatsapp: siWhatsapp,
 }
 
 /** Renders a brand / tech logo from a simple-icons object (or a brand key). */
-export default function BrandIcon({ icon, size = 18, className = '' }: { icon: SimpleIcon | string; size?: number; className?: string }) {
+export default function BrandIcon({ icon, size = 18, className = '' }: { icon?: SimpleIcon | string; size?: number; className?: string }) {
   const data = typeof icon === 'string' ? brands[icon] : icon
   if (!data) return null
   return (

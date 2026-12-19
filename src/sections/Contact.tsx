@@ -1,7 +1,7 @@
 import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowUpRight, Copy, LoaderCircle, Send } from 'lucide-react'
 import { useRef, useState, type FormEvent } from 'react'
-import { site } from '../data/config'
+import { headings, site } from '../data/config'
 import { gsap, SplitText, useGSAP } from '../lib/gsap'
 import { prefersReducedMotion } from '../lib/device'
 import { useToast } from '../components/Toast'
@@ -187,7 +187,7 @@ export default function Contact() {
         ref={headRef}
         className="max-w-[14ch] font-display text-[clamp(3rem,9vw,9.5rem)] font-semibold leading-[0.9] tracking-[-0.045em]"
       >
-        Let&rsquo;s build something cool together.
+        {headings.contact}
       </h2>
 
       <div className="mt-14 grid gap-16 md:mt-20 lg:grid-cols-[1fr_1.1fr] lg:gap-24">
@@ -205,6 +205,13 @@ export default function Contact() {
               <Copy size={22} className="shrink-0 text-muted transition-colors group-hover:text-fg" aria-hidden="true" />
               <span className="sr-only">(copy to clipboard)</span>
             </button>
+            {site.phone && (
+              <p className="mt-4 text-lg">
+                <a href={`tel:${site.phone.replace(/[^+\d]/g, '')}`} className="link-underline">
+                  {site.phone}
+                </a>
+              </p>
+            )}
           </div>
 
           <div>

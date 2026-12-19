@@ -3,7 +3,8 @@ import type { Skill } from '../data/config'
 import BrandIcon from './BrandIcon'
 
 /** Brand colors that are too dark/light to glow on our backgrounds fall back to the accent. */
-function glowColor(hex: string) {
+function glowColor(hex?: string) {
+  if (!hex) return 'var(--a1)'
   const n = parseInt(hex, 16)
   const r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255
   const lum = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255
@@ -12,7 +13,7 @@ function glowColor(hex: string) {
 
 /** Skill chip — lifts, glows in its brand color, and shows a tooltip on hover / focus. */
 export default function SkillChip({ skill, size = 'md', focusable = true }: { skill: Skill; size?: 'md' | 'lg'; focusable?: boolean }) {
-  const glow = glowColor(skill.icon.hex)
+  const glow = glowColor(skill.icon?.hex)
   return (
     <span
       tabIndex={focusable ? 0 : undefined}

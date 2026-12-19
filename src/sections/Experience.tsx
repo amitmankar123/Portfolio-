@@ -1,5 +1,5 @@
 import { useRef } from 'react'
-import { experience } from '../data/config'
+import { experience, headings } from '../data/config'
 import { gsap, ScrollTrigger, useGSAP } from '../lib/gsap'
 import { prefersReducedMotion } from '../lib/device'
 import SectionHeading from '../components/SectionHeading'
@@ -42,7 +42,7 @@ export default function Experience() {
 
   return (
     <section id="experience" aria-labelledby="experience-title" className="section-y container-x relative">
-      <SectionHeading id="experience-title" index="05" label="Experience" title="The journey so far." />
+      <SectionHeading id="experience-title" index="05" label="Experience" title={headings.experience} />
 
       <div ref={scope} className="relative">
         {/* track + drawn line */}

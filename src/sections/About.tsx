@@ -1,6 +1,6 @@
 import { useRef } from 'react'
 import { Hammer, MapPin, Sparkles } from 'lucide-react'
-import { about, site } from '../data/config'
+import { about, headings, site } from '../data/config'
 import { gsap, SplitText, useGSAP } from '../lib/gsap'
 import { prefersReducedMotion } from '../lib/device'
 import { useLocalTime, timeZoneOffsetLabel } from '../hooks/useLocalTime'
@@ -43,7 +43,7 @@ export default function About() {
 
   return (
     <section id="about" aria-labelledby="about-title" className="section-y container-x relative">
-      <SectionHeading id="about-title" index="01" label="About" title="Code, craft and a bias for shipping." />
+      <SectionHeading id="about-title" index="01" label="About" title={headings.about} />
 
       <div className="grid grid-cols-1 gap-4 md:grid-cols-12 md:gap-5">
         {/* Bio */}
@@ -55,7 +55,7 @@ export default function About() {
         {/* Photo */}
         <SpotlightCard className="overflow-hidden p-2 md:col-span-4 md:row-span-2">
           <DistortImage
-            src="/portrait.webp"
+            src={site.portrait}
             alt={`Portrait of ${site.name}`}
             width={800}
             height={1000}
