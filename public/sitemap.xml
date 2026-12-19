@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://amitmankar.dev/</loc><changefreq>monthly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://amitmankar.dev/work/orbit</loc><priority>0.8</priority></url>
+  <url><loc>https://amitmankar.dev/work/ledgerly</loc><priority>0.8</priority></url>
+  <url><loc>https://amitmankar.dev/work/nebula</loc><priority>0.8</priority></url>
+  <url><loc>https://amitmankar.dev/work/pulse</loc><priority>0.8</priority></url>
+  <url><loc>https://amitmankar.dev/work/haven</loc><priority>0.8</priority></url>
+  <url><loc>https://amitmankar.dev/work/forge</loc><priority>0.8</priority></url>
+</urlset>

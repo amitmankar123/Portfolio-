@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+
+    <!-- ✏️ Update the domain below (and in public/sitemap.xml + public/robots.txt) when you deploy -->
+    <title>Amit Mankar — Full Stack Developer Portfolio</title>
+    <meta name="description" content="Amit Mankar is a full stack developer who builds fast, interactive web apps end to end — from database schema to the last pixel of the interface." />
+    <meta name="author" content="Amit Mankar" />
+    <meta name="theme-color" content="#0A0A0B" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#F5F3EE" media="(prefers-color-scheme: light)" />
+    <link rel="canonical" href="https://amitmankar.dev/" />
+
+    <!-- Open Graph / Twitter -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://amitmankar.dev/" />
+    <meta property="og:title" content="Amit Mankar — Full Stack Developer Portfolio" />
+    <meta property="og:description" content="Full-stack web apps, built end to end. Selected work, skills and contact." />
+    <meta property="og:image" content="https://amitmankar.dev/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Amit Mankar — Full Stack Developer Portfolio" />
+    <meta name="twitter:description" content="Full-stack web apps, built end to end." />
+    <meta name="twitter:image" content="https://amitmankar.dev/og-image.png" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <!-- Fonts: Clash Display + General Sans (Fontshare), JetBrains Mono (Google) -->
+    <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+    <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&f[]=general-sans@400,500,600&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" />
+
+    <!-- Apply the saved / system theme before first paint (prevents a flash) -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('theme');
+          var theme = saved === 'light' || saved === 'dark'
+            ? saved
+            : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+          var root = document.documentElement;
+          root.classList.remove('dark', 'light');
+          root.classList.add(theme);
+          root.style.colorScheme = theme;
+        } catch (e) {}
+      })();
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Amit Mankar",
+        "jobTitle": "Full Stack Developer",
+        "url": "https://amitmankar.dev/"
+      }
+    </script>
+  </head>
+  <body>
+    <noscript>
+      <p style="padding:2rem;font-family:sans-serif">Amit Mankar — Full Stack Developer. This portfolio needs JavaScript for its interactive parts.</p>
+    </noscript>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

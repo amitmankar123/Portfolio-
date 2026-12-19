@@ -1,0 +1,481 @@
+@import "tailwindcss";
+
+/* Class-based dark mode: <html class="dark"> */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ------------------------------------------------------------------
+   Design tokens — every color is a CSS variable so themes swap cleanly
+   ------------------------------------------------------------------ */
+:root,
+.dark {
+  --bg: #0a0a0b;
+  --bg-elev: #111113;
+  --fg: #ededed;
+  --muted: #8a8a8f;
+  --line: rgba(255, 255, 255, 0.09);
+  --line-strong: rgba(255, 255, 255, 0.18);
+  --card: rgba(255, 255, 255, 0.04);
+  --card-hover: rgba(255, 255, 255, 0.07);
+  --card-shadow: 0 0 0 0 transparent;
+  --a1: #7c5cff;
+  --a2: #00e5ff;
+  --a3: #ff4d9d;
+  --on-accent: #0a0a0b;
+  --grain-opacity: 0.07;
+  --ok: #3ddc84;
+  /* fluid ink colors (neon) */
+  --fluid-1: #7c5cff;
+  --fluid-2: #00e5ff;
+  --fluid-3: #ff4d9d;
+}
+
+.light {
+  --bg: #f5f3ee;
+  --bg-elev: #ffffff;
+  --fg: #111111;
+  --muted: #6b6b6b;
+  --line: rgba(17, 17, 17, 0.1);
+  --line-strong: rgba(17, 17, 17, 0.2);
+  --card: #ffffff;
+  --card-hover: #ffffff;
+  --card-shadow: 0 1px 2px rgba(17, 17, 17, 0.04), 0 4px 12px rgba(17, 17, 17, 0.04),
+    0 16px 40px -12px rgba(17, 17, 17, 0.08);
+  --a1: #5b3df5;
+  --a2: #0ea5e9;
+  --a3: #f43f5e;
+  --on-accent: #ffffff;
+  --grain-opacity: 0.09;
+  --ok: #15803d;
+  /* fluid ink colors (soft pastel) */
+  --fluid-1: #b9a8ff;
+  --fluid-2: #8fd8ff;
+  --fluid-3: #ffb3c7;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-elev: var(--bg-elev);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-card: var(--card);
+  --color-a1: var(--a1);
+  --color-a2: var(--a2);
+  --color-a3: var(--a3);
+  --color-ok: var(--ok);
+
+  --font-display: "Clash Display", "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "General Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-expo: cubic-bezier(0.87, 0, 0.13, 1);
+}
+
+/* ------------------------------------------------------------------
+   Base
+   ------------------------------------------------------------------ */
+@layer base {
+  html {
+    background: var(--bg);
+    color: var(--fg);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    scrollbar-gutter: stable;
+  }
+  body {
+    font-family: var(--font-sans);
+    background: var(--bg);
+    color: var(--fg);
+    overflow-x: clip;
+  }
+  ::selection {
+    background: var(--a1);
+    color: #fff;
+  }
+  :focus-visible {
+    outline: 2px solid var(--a2);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  img,
+  video {
+    display: block;
+    max-width: 100%;
+  }
+}
+
+/* Lenis (inlined so we don't depend on its package export map) */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+.lenis [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+/* Hide the system cursor only when the custom cursor is active */
+html.has-custom-cursor,
+html.has-custom-cursor * {
+  cursor: none !important;
+}
+
+/* View Transitions — circular theme reveal (animated from JS) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* ------------------------------------------------------------------
+   Utilities
+   ------------------------------------------------------------------ */
+@utility text-gradient {
+  background: linear-gradient(90deg, var(--a1), var(--a2) 50%, var(--a3));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility bg-gradient {
+  background: linear-gradient(110deg, var(--a1), var(--a2) 55%, var(--a3));
+}
+
+@utility glass {
+  background: var(--card);
+  border: 1px solid var(--line);
+  box-shadow: var(--card-shadow);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+}
+
+@utility label-mono {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+@utility container-x {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 3.5rem);
+}
+
+@utility section-y {
+  padding-block: clamp(5rem, 12vw, 10rem);
+}
+
+/* Grain / noise overlay */
+.grain {
+  position: fixed;
+  inset: -50%;
+  width: 200%;
+  height: 200%;
+  pointer-events: none;
+  z-index: 90;
+  opacity: var(--grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain 8s steps(10) infinite;
+}
+@keyframes grain {
+  0%, 100% { transform: translate(0, 0); }
+  10% { transform: translate(-5%, -10%); }
+  30% { transform: translate(3%, -15%); }
+  50% { transform: translate(12%, 9%); }
+  70% { transform: translate(9%, 4%); }
+  90% { transform: translate(-1%, 7%); }
+}
+
+/* Underline draw: in from the left, out to the right */
+.link-underline {
+  position: relative;
+  display: inline-block;
+}
+.link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.12em;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.55s var(--ease-expo);
+}
+.link-underline:hover::after,
+.link-underline:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+/* Roll text: each letter slides up to reveal a duplicate line */
+.roll {
+  display: inline-flex;
+  overflow: hidden;
+  line-height: 1.15;
+}
+.roll__char {
+  display: inline-block;
+  position: relative;
+  transition: transform 0.5s var(--ease-expo);
+  transition-delay: calc(var(--i) * 18ms);
+  white-space: pre;
+}
+.roll__char::after {
+  content: attr(data-char);
+  position: absolute;
+  left: 0;
+  top: 100%;
+}
+.group:hover .roll__char,
+.group:focus-visible .roll__char {
+  transform: translateY(-100%);
+}
+
+/* Marquee */
+.marquee {
+  display: flex;
+  overflow: hidden;
+  user-select: none;
+  --gap: 2.5rem;
+  gap: var(--gap);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.marquee__track {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--gap);
+  min-width: 100%;
+  animation: marquee var(--duration, 30s) linear infinite;
+}
+.marquee[data-reverse="true"] .marquee__track {
+  animation-direction: reverse;
+}
+.marquee[data-pause="true"]:hover .marquee__track {
+  animation-play-state: paused;
+}
+@keyframes marquee {
+  to { transform: translateX(calc(-100% - var(--gap))); }
+}
+
+/* Spotlight border: a radial glow that follows the cursor (--mx / --my set from JS) */
+.spotlight {
+  position: relative;
+  isolation: isolate;
+}
+.spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    color-mix(in srgb, var(--a2) 85%, transparent),
+    color-mix(in srgb, var(--a1) 45%, transparent) 35%,
+    transparent 65%
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+  z-index: 2;
+}
+.spotlight::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    600px circle at var(--mx, 50%) var(--my, 50%),
+    color-mix(in srgb, var(--a1) 9%, transparent),
+    transparent 45%
+  );
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+  z-index: -1;
+}
+.spotlight:hover::before,
+.spotlight:hover::after {
+  opacity: 1;
+}
+
+/* Footer wave letters */
+.wave-letter {
+  display: inline-block;
+  transition: transform 0.6s var(--ease-expo), color 0.4s ease;
+}
+.wave:hover .wave-letter {
+  animation: wave 0.9s var(--ease-expo) both;
+  animation-delay: calc(var(--i) * 45ms);
+}
+.wave-letter:hover {
+  color: var(--a1);
+}
+@keyframes wave {
+  0% { transform: translateY(0); }
+  40% { transform: translateY(-14%); }
+  100% { transform: translateY(0); }
+}
+
+/* Pulsing availability dot */
+.pulse-dot {
+  position: relative;
+}
+.pulse-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: inherit;
+  animation: pulse 1.8s ease-out infinite;
+}
+@keyframes pulse {
+  0% { transform: scale(1); opacity: 0.7; }
+  100% { transform: scale(3); opacity: 0; }
+}
+
+/* Scroll indicator */
+@keyframes scroll-dot {
+  0% { transform: translateY(0); opacity: 0; }
+  30% { opacity: 1; }
+  100% { transform: translateY(14px); opacity: 0; }
+}
+
+/* ------------------------------------------------------------------
+   Reduced motion: stop all decorative animation
+   ------------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .marquee__track {
+    animation: none !important;
+  }
+  .marquee {
+    overflow-x: auto;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Custom cursor (dot + ring)
+   ------------------------------------------------------------------ */
+.cursor-wrap,
+.cursor-dot-wrap {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 120;
+  pointer-events: none;
+  will-change: transform;
+}
+.cursor-stretch {
+  transition: transform 0.12s linear;
+}
+.cursor-ring {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 38px;
+  height: 38px;
+  translate: -50% -50%;
+  border-radius: 9999px;
+  border: 1px solid color-mix(in srgb, var(--fg) 70%, transparent);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  transition:
+    width 0.5s var(--ease-expo),
+    height 0.5s var(--ease-expo),
+    border-radius 0.5s var(--ease-expo),
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    opacity 0.3s ease;
+}
+.cursor-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #000;
+  animation: cursor-label-in 0.35s var(--ease-expo) both;
+}
+.cursor-label--project {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--on-accent);
+  font-weight: 500;
+}
+@keyframes cursor-label-in {
+  from { opacity: 0; transform: translateY(6px); }
+}
+/* Link / button: grows and inverts what's underneath */
+.cursor-wrap[data-state="link"] {
+  mix-blend-mode: difference;
+}
+.cursor-wrap[data-state="link"] .cursor-ring {
+  width: 78px;
+  height: 78px;
+  background: #fff;
+  border-color: #fff;
+}
+/* Project card: solid gradient bubble */
+.cursor-wrap[data-state="project"] .cursor-ring {
+  width: 116px;
+  height: 116px;
+  border-color: transparent;
+  background: linear-gradient(135deg, var(--a1), var(--a2) 60%, var(--a3));
+  box-shadow: 0 10px 40px -10px color-mix(in srgb, var(--a1) 70%, transparent);
+}
+/* Text: thin caret */
+.cursor-wrap[data-state="text"] .cursor-ring {
+  width: 3px;
+  height: var(--caret, 28px);
+  border-radius: 3px;
+  border-color: transparent;
+  background: var(--a1);
+}
+.cursor-wrap[data-state="hidden"] .cursor-ring {
+  opacity: 0;
+}
+.cursor-dot {
+  width: 6px;
+  height: 6px;
+  translate: -50% -50%;
+  border-radius: 9999px;
+  background: var(--fg);
+  transition: opacity 0.2s ease, scale 0.2s var(--ease-expo);
+}
+.cursor-dot-wrap.is-down .cursor-dot,
+.is-down.cursor-dot-wrap .cursor-dot {
+  scale: 0.5;
+}
+.cursor-dot-wrap[data-state="link"] .cursor-dot,
+.cursor-dot-wrap[data-state="project"] .cursor-dot,
+.cursor-dot-wrap[data-state="text"] .cursor-dot,
+.cursor-dot-wrap[data-state="hidden"] .cursor-dot {
+  opacity: 0;
+}
